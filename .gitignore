@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+.DS_Store
+*.zip
+# model weights are never committed (they live in ~/.cache/torch/hub/checkpoints)
+*.pt
+*.pth
+# official repo is cloned by setup_env.sh at a pinned commit
+external/
+# lecture PDFs and instructions are course material, not part of the submission
+IJepa.pdf
+vjepa.pdf
+instructions.rtf

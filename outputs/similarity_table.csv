@@ -1,0 +1,4 @@
+pair,relation,pixel_cosine,random_init_vit_cosine,vjepa21_pretrained_cosine
+A-B,"same object, two views",0.4305,0.9847,0.9986
+A-C,different objects,0.1164,0.7080,0.8411
+B-C,different objects,0.0989,0.7194,0.8379

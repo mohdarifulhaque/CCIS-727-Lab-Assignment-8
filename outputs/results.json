@@ -1,0 +1,232 @@
+{
+  "question": "Does the pretrained V-JEPA 2.1 representation place two views of the same object closer together than a different object?",
+  "model": {
+    "family": "V-JEPA 2.1",
+    "architecture": "ViT-B/16 (80M), distilled from V-JEPA 2.1 ViT-G",
+    "hub_entry": "vjepa2_1_vit_base_384",
+    "checkpoint_url": "https://dl.fbaipublicfiles.com/vjepa2/vjepa2_1_vitb_dist_vitG_384.pt",
+    "repo": "https://github.com/facebookresearch/vjepa2",
+    "repo_commit_pinned": "204698b45b3712590f06245fbfba32d3be539812",
+    "repo_commit_used": "204698b45b3712590f06245fbfba32d3be539812",
+    "checkpoint_path": "/Users/ariful/.cache/torch/hub/checkpoints/vjepa2_1_vitb_dist_vitG_384.pt",
+    "checkpoint_bytes": 1664223428,
+    "checkpoint_sha256": "848a77c33cc9e6649ed2119c9bea1e2c569bcdab9539ff3e7c02ccc2959ddf4d",
+    "checkpoint_top_level_keys": [
+      "batch_size",
+      "ema_encoder",
+      "encoder",
+      "epoch",
+      "loss",
+      "lr",
+      "opt",
+      "predictor",
+      "scaler",
+      "world_size"
+    ],
+    "checkpoint_key_used": "ema_encoder",
+    "load_strict": true,
+    "missing_keys": [],
+    "unexpected_keys": [],
+    "encoder_params": 86833152,
+    "predictor_params_not_used": 22874752
+  },
+  "preprocessing": {
+    "resize_short_side": 438,
+    "center_crop": 384,
+    "normalize_mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "normalize_std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "input_layout": "[N,3,1,384,384] -> 2D image tokenizer",
+    "patch": 16,
+    "tokens_per_image": 576
+  },
+  "inputs": [
+    {
+      "label": "A",
+      "file": "inputs/A_motorcycle_view1.png",
+      "description": "motorcycle, view 1 (left camera)",
+      "original_size": [
+        741,
+        500
+      ]
+    },
+    {
+      "label": "B",
+      "file": "inputs/B_motorcycle_view2.png",
+      "description": "same motorcycle, view 2 (right camera)",
+      "original_size": [
+        741,
+        500
+      ]
+    },
+    {
+      "label": "C",
+      "file": "inputs/C_cat.png",
+      "description": "different object (cat)",
+      "original_size": [
+        451,
+        300
+      ]
+    }
+  ],
+  "feature_shapes": {
+    "tokens": [
+      3,
+      576,
+      768
+    ],
+    "pooled": [
+      3,
+      768
+    ]
+  },
+  "shape_trace": {
+    "input_to_encoder": [
+      3,
+      3,
+      1,
+      384,
+      384
+    ],
+    "after_2D_patch_embedding": [
+      3,
+      576,
+      768
+    ],
+    "after_block_1": [
+      3,
+      576,
+      768
+    ],
+    "encoder_output_tokens": [
+      3,
+      576,
+      768
+    ],
+    "after_mean_pool": [
+      3,
+      768
+    ],
+    "num_blocks": 12
+  },
+  "eval_mode_deterministic": true,
+  "pooling": "mean over all 576 last-layer patch tokens (after final LayerNorm)",
+  "similarity": "cosine",
+  "table": [
+    {
+      "pair": "A-B",
+      "relation": "same object, two views",
+      "pixel_cosine": 0.4305483749833191,
+      "random_init_vit_cosine": 0.9847421452158405,
+      "vjepa21_pretrained_cosine": 0.9985505093256954
+    },
+    {
+      "pair": "A-C",
+      "relation": "different objects",
+      "pixel_cosine": 0.11638150241970265,
+      "random_init_vit_cosine": 0.707975181761792,
+      "vjepa21_pretrained_cosine": 0.8410569156178977
+    },
+    {
+      "pair": "B-C",
+      "relation": "different objects",
+      "pixel_cosine": 0.098850735228489,
+      "random_init_vit_cosine": 0.7193924230138203,
+      "vjepa21_pretrained_cosine": 0.8378530162510058
+    }
+  ],
+  "margins_same_minus_max_different": {
+    "pixel": 0.3141668725636165,
+    "random_init_vit": 0.26534972220202013,
+    "vjepa21_pretrained": 0.1574935937077977
+  },
+  "distance_ratio_same_over_min_different": {
+    "pixel": 0.6444541695042243,
+    "random_init_vit": 0.05437435064310826,
+    "vjepa21_pretrained": 0.009119557984793794
+  },
+  "matrices": {
+    "labels": [
+      "A",
+      "B",
+      "C"
+    ],
+    "pixel": [
+      [
+        0.9999999999999899,
+        0.4305483749833191,
+        0.11638150241970265
+      ],
+      [
+        0.4305483749833191,
+        0.9999999999999921,
+        0.098850735228489
+      ],
+      [
+        0.11638150241970265,
+        0.098850735228489,
+        1.0000000000000695
+      ]
+    ],
+    "random_init_vit": [
+      [
+        1.0000000000000004,
+        0.9847421452158405,
+        0.707975181761792
+      ],
+      [
+        0.9847421452158405,
+        1.0000000000000009,
+        0.7193924230138203
+      ],
+      [
+        0.707975181761792,
+        0.7193924230138203,
+        1.0000000000000007
+      ]
+    ],
+    "vjepa21_pretrained": [
+      [
+        1.0000000000000004,
+        0.9985505093256954,
+        0.8410569156178977
+      ],
+      [
+        0.9985505093256954,
+        0.9999999999999994,
+        0.8378530162510058
+      ],
+      [
+        0.8410569156178977,
+        0.8378530162510058,
+        0.9999999999999997
+      ]
+    ]
+  },
+  "runtime_s": {
+    "load_model": 35.88,
+    "inference_3_images": 0.311,
+    "total": 37.34
+  },
+  "seed_random_init": 0,
+  "environment": {
+    "python": "3.13.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "cpu": "Apple M5 Max",
+    "cpu_threads": 6,
+    "device": "cpu",
+    "gpu": null,
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "timm": "1.0.32",
+    "einops": "0.8.2",
+    "numpy": "2.5.5"
+  }
+}
